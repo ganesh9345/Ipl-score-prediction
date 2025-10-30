@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏏 IPL Score Prediction</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 0.3rem;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      background: #28a745;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      border-radius: 6px;
+      margin-top: 1.5rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .result {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+      background: #e9f7ef;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🏏 IPL Score Prediction</h1>
+  </header>
+
+  <main>
+    <h2>Predict the Final Score</h2>
+
+    <label for="batting">Batting Team:</label>
+    <select id="batting">
+      <option value="CSK">Chennai Super Kings</option>
+      <option value="MI">Mumbai Indians</option>
+      <option value="RCB">Royal Challengers Bengaluru</option>
+      <option value="KKR">Kolkata Knight Riders</option>
+      <option value="SRH">Sunrisers Hyderabad</option>
+      <option value="DC">Delhi Capitals</option>
+      <option value="RR">Rajasthan Royals</option>
+      <option value="PBKS">Punjab Kings</option>
+    </select>
+
+    <label for="bowling">Bowling Team:</label>
+    <select id="bowling">
+      <option value="MI">Mumbai Indians</option>
+      <option value="CSK">Chennai Super Kings</option>
+      <option value="RCB">Royal Challengers Bengaluru</option>
+      <option value="KKR">Kolkata Knight Riders</option>
+      <option value="SRH">Sunrisers Hyderabad</option>
+      <option value="DC">Delhi Capitals</option>
+      <option value="RR">Rajasthan Royals</option>
+      <option value="PBKS">Punjab Kings</option>
+    </select>
+
+    <label for="runs">Current Runs:</label>
+    <input type="number" id="runs" placeholder="Enter current runs (e.g., 85)" />
+
+    <label for="wickets">Wickets Fallen:</label>
+    <input type="number" id="wickets" placeholder="Enter wickets fallen (e.g., 3)" />
+
+    <label for="overs">Overs Completed:</label>
+    <input type="number" step="0.1" id="overs" placeholder="Enter overs (e.g., 10.2)" />
+
+    <label for="last5">Runs in Last 5 Overs:</label>
+    <input type="number" id="last5" placeholder="Enter last 5 overs runs (e.g., 45)" />
+
+    <button onclick="predictScore()">Predict Final Score</button>
+
+    <div id="result" class="result" style="display: none;"></div>
+  </main>
+
+  <script>
+    function predictScore() {
+      const runs = parseFloat(document.getElementById("runs").value);
+      const wickets = parseFloat(document.getElementById("wickets").value);
+      const overs = parseFloat(document.getElementById("overs").value);
+      const last5 = parseFloat(document.getElementById("last5").value);
+
+      if (isNaN(runs) || isNaN(wickets) || isNaN(overs) || isNaN(last5)) {
+        alert("Please fill all fields correctly!");
+        return;
+      }
+
+      // Basic logic (you can replace this with real ML API later)
+      let runRate = runs / overs;
+      let momentum = last5 / 5;
+      let basePrediction = (runRate * 20) + (momentum * 2);
+
+      // Adjust for wickets and match situation
+      let wicketPenalty = wickets * 2.5;
+      let predictedScore = Math.round(basePrediction - wicketPenalty + 15);
+
+      if (predictedScore < runs) predictedScore = runs + 10;
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `🏏 Predicted Final Score: <strong>${predictedScore}</strong> runs`;
+    }
+  </script>
+</body>
+  </html>
